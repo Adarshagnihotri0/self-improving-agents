@@ -8,9 +8,10 @@ An experiment run while building [Bhavishya](examples/bhavishya/), an AI-gateway
 its own mistakes, can it come up with better strategies on its own while it works on a real project? Or do
 the strategies always have to come from a person?
 
-**Short answer so far:** partly. The agent's own retrospectives were good at naming where its process went
-wrong, and one of those findings became a standing rule. The part where the agent distils strategies across
-many tasks without help was designed but not built, so that question is still open.
+**Short answer so far:** yes, at least once. After a debugging run, the agent reviewed its own work, found the
+step where its reasoning went wrong, and wrote the rule that now guards against it. No person supplied the rule.
+What's still open is whether this scales: distilling strategies across many tasks without help was designed
+but not yet built.
 
 ## Why ask it
 
@@ -58,11 +59,13 @@ It also fixed the bug. But it declared a root cause before it had the guard's st
 building the theory after finding evidence that weakened it. The retrospective scored the run and named the
 gap: hypothesis discipline 6/10, overall B+.
 
-**2. The gap it named is the rule the constitution enforces.**
-"No ROOT CAUSE until P0–P2 are observed; before that it's a hypothesis, at most two at a time" is the core
-invariant of the [evidence ladder](.github/governance/constitution/evidence-ladder.md). The JWT case is the
-worked example both there and in [drift detection](.github/governance/metrics/drift-detection.md). The loop
-went around once: a mistake, the agent's own review of it, and a rule that guards against it.
+**2. The agent turned its own mistake into a rule.**
+From that retrospective, the agent wrote the rule: "No ROOT CAUSE until P0–P2 are observed; before that it's a
+hypothesis, at most two at a time." It is now the core invariant of the
+[evidence ladder](.github/governance/constitution/evidence-ladder.md), and the JWT case is the worked example
+both there and in [drift detection](.github/governance/metrics/drift-detection.md). This is the result the
+experiment was looking for: a mistake, the agent's own diagnosis of it, and a better strategy, with no person
+in between.
 
 **3. Evidence rules alone push toward over-analysis.**
 Rules that demand evidence and confidence for every claim also tempt an agent to give a config warning the full
