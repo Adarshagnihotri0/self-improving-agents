@@ -125,7 +125,7 @@ Apply reasoning methodology from `.github/governance/`
 - Use Observe → Change → Verify
 - No governance artifact needed for C0
 
-Track calibration in `.github/governance/metrics/calibration-ledger.md`
+Track calibration in `.github/governance/templates/calibration-ledger.md`
 
 ---
 
@@ -216,7 +216,7 @@ Decision Cost Filter:
 - C2+ (Architectural): Full OIR with templates
 
 Templates available in: .github/governance/templates/
-Calibration tracking: .github/governance/metrics/
+Calibration tracking: .github/governance/templates/calibration-ledger.md
 
 Apply governance for all non-trivial decisions.
 ```
@@ -511,7 +511,7 @@ jobs:
       
       - name: Check calibration ledger
         run: |
-          if [ -f ".github/governance/metrics/calibration-ledger.md" ]; then
+          if [ -f ".github/governance/templates/calibration-ledger.md" ]; then
             echo "✅ Calibration ledger exists"
           else
             echo "⚠️  No calibration tracking"
