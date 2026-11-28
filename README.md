@@ -1,108 +1,102 @@
-# Evidence-First: a reasoning kit for AI coding agents
+# Can coding agents improve their own engineering strategy?
 
 [![CI](https://github.com/Adarshagnihotri0/governanceAI/actions/workflows/ci.yml/badge.svg)](https://github.com/Adarshagnihotri0/governanceAI/actions/workflows/ci.yml)
 
-AI coding agents fail in a predictable way. They see a 500 error, guess a cause, and start editing. Or they get
-a one-line config warning and write a three-page architecture proposal. The trouble isn't a lack of
-intelligence. They apply one reasoning mode to every problem, and they state guesses with the same confidence
-as facts.
+An experiment run while building [Bhavishya](examples/bhavishya/), an AI-gateway backend (NestJS, AWS Bedrock).
 
-This kit is a set of instructions, prompts, agents and templates you install into a repository. They make the
-agent do three things:
+**The question:** if an AI coding agent records how it reasoned, checks later whether it was right, and reviews
+its own mistakes, can it come up with better strategies on its own while it works on a real project? Or do
+the strategies always have to come from a person?
 
-1. **Classify the problem before solving it.** Debugging, architecture, configuration and research each get a
-   different method.
-2. **Size the decision.** A lint rule doesn't get the same process as a database migration.
-3. **Earn its confidence.** No root cause without a stack trace, the failing line and the state at that line.
-   Claims and their outcomes are logged, so overconfidence shows up as a number.
+**Short answer so far:** partly. The agent's own retrospectives were good at naming where its process went
+wrong, and one of those findings became a standing rule. The part where the agent distils strategies across
+many tasks without help was designed but not built, so that question is still open.
 
-It is plain Markdown and YAML, with no runtime and no dependency. GitHub Copilot in VS Code reads it natively
-(`.github/copilot-instructions.md`, `.github/prompts/`, `.github/agents/`). Claude Code, Cursor and others pick
-it up from one line in their own instruction file.
+## Why ask it
 
-## The method
+Coding agents fail in a predictable way. They see a 500 error, guess a cause, and start editing. Or they get a
+one-line config warning and write a three-page architecture proposal. They use one reasoning mode for every
+problem, and they state guesses with the same confidence as facts. Writing better prompts by hand fixes one
+case at a time. The experiment asked whether the agent could find and fix these patterns itself.
 
-### 1. Problem classification
+## The setup
 
-| Problem | Signal | Method |
-|---|---|---|
-| Debugging | Something that worked is failing | Evidence Ladder |
-| Architecture | Structure is being introduced or changed | OIR (Observe → Interpret → Recommend) |
-| Configuration | A setting, flag or dependency | Observe → Change → Verify |
-| Research | Understanding how something works | Collect evidence, then synthesise |
-
-### 2. Evidence Ladder (debugging)
-
-![Evidence hierarchy](docs/images/diagram3_evidence_hierarchy.png)
-
-| Level | Evidence | Example |
-|---|---|---|
-| P0 | Stack trace | The exception before the framework rewrites it as a 500 |
-| P1 | Failing line | `jwt-auth.guard.ts:26`, `super.canActivate()` |
-| P2 | State at that line | The token in the header and what the parser received |
-| P3 | Call path | Request → global guard → controller (never reached) |
-| P4 | Root-cause theory | Comes last, never first |
-
-The invariant: **no "ROOT CAUSE" until P0–P2 are observed.** Before that, a cause is labelled a hypothesis, and
-the agent may hold at most two at once.
-
-### 3. Decision Cost Filter (how much process)
-
-![Decision cost filter](docs/images/diagram4_decision_cost_filter.png)
-
-| Cost | Examples | Process |
-|---|---|---|
-| C0 trivial | Lint rule, `tsconfig` flag | Observe → act → verify. No write-up |
-| C1 tactical | API tweak, runtime config | Light OIR |
-| C2 architectural | New layer, service extraction | Full OIR with the template |
-| C3 systemic | Cross-service contract | Full OIR plus a decision record |
-| C4 irreversible | DB schema change, external contract | Full OIR, explicit assumptions and a decision record |
-
-This filter works in both directions. It stops an agent from under-thinking a migration, and from over-thinking a
-config flag.
-
-### 4. OIR (architecture)
-
-Every recommendation keeps five parts separate: **Observation** (what is in the code), **Interpretation** (what
-it means), **Recommendation**, **Confidence** (a percentage, and what would change it) and **Assumptions**
-(anything unverified that the recommendation depends on).
-
-### 5. Calibration ledger
-
-Each claim the agent makes is logged with its confidence and, later, whether it was right:
+A starting set of rules (the "constitution"), plus a feedback loop the agent works inside:
 
 ```
-accuracy       = correct claims / total claims
-overconfidence = claims marked ≥90% confident that turned out wrong (target: under 5%)
+ task ──► classify problem ──► method for that type ──► work, claims logged with confidence
+   ▲                                                                   │
+   │                                                                   ▼
+ rules updated ◄── drift detection ◄── calibration ledger ◄── retrospective / decision record
+                                                   │
+                                                   └──► 3+ similar decisions ──► compressed into a pattern
 ```
 
-When accuracy drops or overconfidence rises, the drift-detection guide in `.github/governance/metrics/` says
-which rule to tighten.
+The starting rules:
 
-## What's in the kit
+| Problem | Method |
+|---|---|
+| Debugging | **Evidence Ladder.** P0 stack trace → P1 failing line → P2 state at that line → P3 call path → P4 theory, which comes last |
+| Architecture | **OIR.** Observation, Interpretation, Recommendation, Confidence and Assumptions, each kept separate |
+| Configuration | Observe → change → verify |
+| Research | Collect evidence, then synthesise |
 
-```
-.github/
-├── copilot-instructions.md   Entry point: classify, size, rules that always hold. Ends with a project-context section you fill in
-├── governance/
-│   ├── constitution/         Principles, problem classification, evidence ladder, cost filter, OIR, calibration
-│   ├── templates/            Debugging report, OIR, architecture review, calibration ledger
-│   ├── metrics/              Calibration metrics, drift detection, governance scorecard
-│   └── examples/             Three worked cases (below)
-├── agents/                   prp-analyst (read-only: observes and reports), prp-executor (edits behind test gates)
-└── prompts/                  /prp-quick, /prp-story-create, /prp-decide, /prp-story-execute, /prp-execute, …
-.ai/
-├── README.md                 Integration guide for other agent tools
-├── evidence-config.yml       How much each kind of evidence counts (integration test 5, runtime trace 4, unit test 3, grep match 2)
-└── decision-records/         TEMPLATE.md for C3/C4 decisions
-```
+A **Decision Cost Filter** (C0 trivial to C4 irreversible) sets how much process a decision gets. A lint rule
+gets none; a schema change gets full OIR and a decision record.
 
-The prompts split the work between two agents on purpose. The **analyst** can only read. It runs
-Observe → Explain → Decide and writes its findings to `.ai/`. The **executor** can edit, but only to carry out a
-plan that already exists, and each step has to pass a test gate. An agent can't both reach a conclusion and act
-on it in the same breath.
+The work was split between two agents, so the one that reaches a conclusion isn't the one that acts on it:
 
-## Install
+- `prp-analyst` can only read. It runs Observe → Explain → Decide and writes to `.ai/`.
+- `prp-executor` can edit, but only to carry out a plan that already exists, behind test gates.
+
+## What happened
+
+**1. Retrospectives found real process gaps.**
+In the [JWT guard investigation](.github/governance/examples/jwt-guard-debugging.md), a gateway returned 500
+on session tokens. The agent narrowed the fault correctly: request → before the controller → the global guard.
+It also fixed the bug. But it declared a root cause before it had the guard's stack trace, and it kept
+building the theory after finding evidence that weakened it. The retrospective scored the run and named the
+gap: hypothesis discipline 6/10, overall B+.
+
+**2. The gap it named is the rule the constitution enforces.**
+"No ROOT CAUSE until P0–P2 are observed; before that it's a hypothesis, at most two at a time" is the core
+invariant of the [evidence ladder](.github/governance/constitution/evidence-ladder.md). The JWT case is the
+worked example both there and in [drift detection](.github/governance/metrics/drift-detection.md). The loop
+went around once: a mistake, the agent's own review of it, and a rule that guards against it.
+
+**3. Evidence rules alone push toward over-analysis.**
+Rules that demand evidence and confidence for every claim also tempt an agent to give a config warning the full
+architecture treatment. The [config-fix example](.github/governance/examples/typescript-config-fix.md) works
+out what that would cost (about 10× the effort for a one-flag change). That is why the Decision Cost Filter
+exists: C0 changes are observe, act, verify, and nothing more.
+
+**4. A full Observe → Explain → Decide run.**
+In [`model-identity-fix/`](examples/bhavishya/model-identity-fix/), the API reported three different model IDs:
+`/v1/models`, the response body, and the model actually invoked. The analyst traced each one to its source
+before anything changed. The fix was recorded as
+[DR-001](examples/bhavishya/decision-records/DR-001-model-field-derivation.md): derive the field from one
+source of truth.
+
+## What isn't answered yet
+
+- **Distilling strategies without help.** Pattern compression (three or more similar decisions → a reusable
+  pattern in `.ai/patterns/`) is specified in [`evidence-config.yml`](.ai/evidence-config.yml), but it never
+  triggered. There are two decision records, and the threshold is three.
+- **Automatic evidence capture.** Feeding CI results, coverage and git history into `.ai/auto/` was designed,
+  but the workflow and scripts it describes were never written.
+- **Calibration over time.** The ledger and its formulas exist in
+  [`templates/calibration-ledger.md`](.github/governance/templates/calibration-ledger.md), but not across
+  enough tasks to show a trend:
+  `accuracy = correct claims / total claims`, and overconfidence is the share of claims marked ≥90% confident
+  that turned out wrong.
+
+The next step that would answer the question: run the loop across a few dozen tasks, then compare the rules
+the agents propose with the ones a person wrote.
+
+## Run it yourself
+
+The rules, prompts and templates install into any repository. GitHub Copilot in VS Code reads them natively;
+other agents follow one line in their instruction file.
 
 ```bash
 git clone https://github.com/Adarshagnihotri0/governanceAI.git
@@ -110,35 +104,22 @@ git clone https://github.com/Adarshagnihotri0/governanceAI.git
 ./governanceAI/install.sh /path/to/your-repo --force   # overwrite them
 ```
 
-Then fill in the **Project context** section at the end of `.github/copilot-instructions.md`: what the system
-does, the invariants that must never break, and failure patterns you've seen before.
-
-For tools other than Copilot, add one line to their instruction file (`CLAUDE.md`, `.cursorrules`, `AGENTS.md`):
+Then fill in the **Project context** section at the end of `.github/copilot-instructions.md`. For Claude Code,
+Cursor and others, add this to `CLAUDE.md`, `.cursorrules` or `AGENTS.md`:
 
 ```
 Follow .github/copilot-instructions.md and the framework in .github/governance/ for every non-trivial change.
 ```
 
-## Worked examples
-
-| Example | Shows |
-|---|---|
-| [JWT guard returns 500](.github/governance/examples/jwt-guard-debugging.md) | Evidence Ladder. The first attempt skipped P0 and guessed. The write-up records what should have happened |
-| [TypeScript deprecation warning](.github/governance/examples/typescript-config-fix.md) | C0. The right answer is to change one flag and verify, with no OIR |
-| [Architecture decision](.github/governance/examples/architecture-decision.md) | Full OIR with confidence and assumptions |
-
-### In a real project: Bhavishya
-
-[`examples/bhavishya/`](examples/bhavishya/) is the kit as it ran on Bhavishya, an AI-gateway and
-execution-diagnostics backend (NestJS, AWS Bedrock). It's the best place to see what the output looks like:
-
-- [`copilot-instructions.md`](examples/bhavishya/copilot-instructions.md): a filled-in project-context section,
-  with gateway invariants and ADRs.
-- [`model-identity-fix/`](examples/bhavishya/model-identity-fix/): one full Observe → Explain → Decide run. The
-  API reported three different model IDs (`/v1/models`, the response body, and the model actually invoked). The
-  analyst traced each one to its source before anything was changed.
-- [`decision-records/`](examples/bhavishya/decision-records/): DR-001 (derive the model field from a single
-  source of truth) and DR-002 (execution-context observability), with rollback cost.
+```
+.github/copilot-instructions.md   Entry point: classify, size, the rules that always hold
+.github/governance/constitution/  Principles, classification, evidence ladder, cost filter, OIR, calibration
+.github/governance/templates/     Debugging report, OIR, architecture review, calibration ledger
+.github/governance/metrics/       Calibration metrics, drift detection, scorecard
+.github/agents/  .github/prompts/ The two agents and the /prp-* prompts that drive them
+.ai/                              Decision-record template, evidence weights, pattern format
+examples/bhavishya/               The project the experiment ran on
+```
 
 ## Validation
 
@@ -146,8 +127,8 @@ execution-diagnostics backend (NestJS, AWS Bedrock). It's the best place to see 
 python3 scripts/validate.py
 ```
 
-The validator uses only the Python standard library. CI runs it on every push. It checks three things:
+CI runs this on every push. It uses only the Python standard library and checks three things:
 
-- Every relative link, and every kit path mentioned in the docs, points at a file that exists.
-- Every prompt's `agent:` refers to an agent defined in `.github/agents/`.
+- Every link and every kit path in the docs points at a file that exists.
+- Every prompt's `agent:` names an agent defined in `.github/agents/`.
 - `install.sh` installs into an empty repository and is safe to re-run.
