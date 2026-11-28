@@ -187,7 +187,7 @@ curl -X POST http://localhost:3002/v1/parallel-proxy \
 ### Example 3: Using with testMCP2.0
 
 ```bash
-cd /Users/adarshagnihotri/Desktop/Projects/testMCP2.0
+cd <path-to-project>
 ./test-parallel-proxy.sh
 ```
 
@@ -275,7 +275,7 @@ Track:
 
 ```bash
 # Run test suite
-cd /Users/adarshagnihotri/Desktop/Projects/testMCP2.0
+cd <path-to-project>
 ./test-parallel-proxy.sh
 ```
 

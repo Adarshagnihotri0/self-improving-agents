@@ -2,6 +2,8 @@
 
 A **portable reasoning governance layer** for AI-assisted development.
 
+> This repo is a methodology kit, not a library: Copilot/agent instructions, prompts, decision-record templates and a calibration ledger you drop into any project's `.github/` and `.ai/` folders. Helper scripts for the companion proxy setup live in `scripts/`.
+
 ## What This Is
 
 Not just rules. A methodology for appropriate reasoning.

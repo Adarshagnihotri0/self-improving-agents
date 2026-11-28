@@ -204,7 +204,7 @@ Not all problems are quick fixes.
 ## Contact/Links
 
 **Project**: Bhavishya (Model Marketplace Gateway)  
-**Repository**: `/Users/adarshagnihotri/Desktop/Projects/bhavishya`  
+**Repository**: `<path-to-project>`  
 **Governance Root**: `.github/governance/`  
 **Start Here**: `.github/governance/README.md`
 

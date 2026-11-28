@@ -3,7 +3,7 @@
 ## Repository Location
 
 ```
-/Users/adarshagnihotri/Desktop/Projects/engineering-governance/
+<path-to-project>
 ```
 
 ---
@@ -82,7 +82,7 @@ open https://github.com/new
 
 **Option B: Automated Setup**
 ```bash
-cd /Users/adarshagnihotri/Desktop/Projects/engineering-governance
+cd <path-to-project>
 ./setup-github-remote.sh
 ```
 
@@ -279,7 +279,7 @@ This is an open methodology framework.
 - 80% improvement in calibration accuracy over 3 weeks
 
 **Session Logs**:
-- `/Users/adarshagnihotri/Library/Application Support/Code/User/workspaceStorage/4bf3d99609c604684d94666fa4f42dbe/GitHub.copilot-chat/transcripts/bd0d6b44-7245-495c-98de-102460a98309.jsonl`
+- `<path-to-project> Support/Code/User/workspaceStorage/4bf3d99609c604684d94666fa4f42dbe/GitHub.copilot-chat/transcripts/bd0d6b44-7245-495c-98de-102460a98309.jsonl`
 
 ---
 
@@ -314,7 +314,7 @@ Your governance framework is ready to push to GitHub.
 
 ---
 
-**Governance Repository**: `/Users/adarshagnihotri/Desktop/Projects/engineering-governance/`  
+**Governance Repository**: `<path-to-project>`  
 **Files Created**: 23  
 **Commit**: `55bc053`  
 **Branch**: `master` (rename to `main` before pushing)
