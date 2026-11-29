@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 670" width="1240" height="670" role="img" aria-labelledby="t d">
+  <title id="t">The loop the agent works inside</title>
+  <desc id="d">A task arrives; the agent classifies the problem and sizes the decision; works with the method for that type (Evidence Ladder, OIR, observe-change-verify); logs each claim with a confidence; reviews the run in a retrospective, calibration ledger and drift detection; and changes the rules, which shape the next task. Observed once: in the JWT guard investigation the agent named a root cause before it had the stack trace, its review caught it, and it wrote the rule no root cause until P0 to P2. Not built yet: pattern compression, automatic evidence capture, and calibration across many tasks.</desc>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8250df"/></marker>
+  </defs>
+  <style>
+    .t{font:700 22px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}
+    .hs{font:600 15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}
+    .s{font:400 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#59636e}
+    .m{font:500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#1f2328}
+    .z{font:600 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#59636e;letter-spacing:.06em}
+    .zp{font:600 12px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8250df;letter-spacing:.06em}
+    .n{font:700 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .lp{font:600 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#8250df}
+    .q{font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#1f2328}
+  </style>
+  <rect x="1" y="1" width="1238" height="668" rx="18" fill="#fff" stroke="#d1d9e0"/>
+  <text x="40" y="52" class="t">The loop the agent works inside</text>
+  <text x="40" y="78" class="s">Each run leaves a record. Reviewing the record is how the rules are meant to improve.</text>
+
+  <!-- top row -->
+  <rect x="40" y="110" width="340" height="120" rx="12" fill="#fff" stroke="#d1d9e0"/>
+  <circle cx="70" cy="140" r="13" fill="#59636e"/><text x="70" y="145" text-anchor="middle" class="n">1</text>
+  <text x="94" y="145" class="hs">A task arrives</text>
+  <text x="60" y="178" class="s">a failing test, a config warning,</text>
+  <text x="60" y="198" class="s">a design question</text>
+
+  <rect x="450" y="110" width="340" height="120" rx="12" fill="#fff" stroke="#d1d9e0"/>
+  <circle cx="480" cy="140" r="13" fill="#59636e"/><text x="480" y="145" text-anchor="middle" class="n">2</text>
+  <text x="504" y="145" class="hs">Classify and size it</text>
+  <text x="470" y="178" class="s">debugging · architecture · config · research</text>
+  <text x="470" y="204" class="s">cost</text>
+  <rect x="504" y="190" width="38" height="22" rx="5" fill="#eff2f5"/><text x="523" y="205" text-anchor="middle" class="m">C0</text>
+  <rect x="546" y="190" width="38" height="22" rx="5" fill="#ddf4ff"/><text x="565" y="205" text-anchor="middle" class="m">C1</text>
+  <rect x="588" y="190" width="38" height="22" rx="5" fill="#b6e3ff"/><text x="607" y="205" text-anchor="middle" class="m">C2</text>
+  <rect x="630" y="190" width="38" height="22" rx="5" fill="#80ccff"/><text x="649" y="205" text-anchor="middle" class="m">C3</text>
+  <rect x="672" y="190" width="38" height="22" rx="5" fill="#54aeff"/><text x="691" y="205" text-anchor="middle" class="m">C4</text>
+  <text x="718" y="205" class="s">process</text>
+
+  <rect x="860" y="110" width="340" height="120" rx="12" fill="#fff" stroke="#d1d9e0"/>
+  <circle cx="890" cy="140" r="13" fill="#59636e"/><text x="890" y="145" text-anchor="middle" class="n">3</text>
+  <text x="914" y="145" class="hs">Work by that type's method</text>
+  <text x="880" y="178" class="s">Evidence Ladder: P0 trace → P1 line →</text>
+  <text x="880" y="196" class="s">P2 state → P3 path → P4 theory last</text>
+  <text x="880" y="214" class="s">OIR for design · observe-change-verify</text>
+
+  <!-- bottom row -->
+  <rect x="860" y="430" width="340" height="120" rx="12" fill="#fff" stroke="#d1d9e0"/>
+  <circle cx="890" cy="460" r="13" fill="#59636e"/><text x="890" y="465" text-anchor="middle" class="n">4</text>
+  <text x="914" y="465" class="hs">Log every claim</text>
+  <text x="880" y="498" class="s">observation and interpretation kept apart,</text>
+  <text x="880" y="516" class="s">each claim with a confidence and the</text>
+  <text x="880" y="534" class="s">assumptions it rests on</text>
+
+  <rect x="450" y="430" width="340" height="120" rx="12" fill="#fff" stroke="#d1d9e0"/>
+  <circle cx="480" cy="460" r="13" fill="#59636e"/><text x="480" y="465" text-anchor="middle" class="n">5</text>
+  <text x="504" y="465" class="hs">Review the run</text>
+  <text x="470" y="498" class="s">retrospective and decision records</text>
+  <text x="470" y="516" class="s">calibration ledger: were the confident</text>
+  <text x="470" y="534" class="s">claims right? · drift detection</text>
+
+  <rect x="40" y="430" width="340" height="120" rx="12" fill="#fbefff" stroke="#8250df"/>
+  <circle cx="70" cy="460" r="13" fill="#8250df"/><text x="70" y="465" text-anchor="middle" class="n">6</text>
+  <text x="94" y="465" class="hs">Change the rules</text>
+  <text x="60" y="498" class="s">the constitution every later task starts</text>
+  <text x="60" y="516" class="s">from: what counts as evidence, when a</text>
+  <text x="60" y="534" class="s">cause may be named</text>
+
+  <!-- loop arrows -->
+  <line x1="380" y1="170" x2="446" y2="170" stroke="#59636e" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="790" y1="170" x2="856" y2="170" stroke="#59636e" stroke-width="2" marker-end="url(#g)"/>
+  <path d="M1030 230 L 1030 426" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="860" y1="490" x2="794" y2="490" stroke="#59636e" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="450" y1="490" x2="384" y2="490" stroke="#8250df" stroke-width="2" marker-end="url(#p)"/>
+  <path d="M210 430 L 210 330 L 620 330 L 620 234" fill="none" stroke="#8250df" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#p)"/>
+  <text x="228" y="320" class="lp">next task starts from the new rules</text>
+
+  <!-- observed turn -->
+  <rect x="660" y="268" width="324" height="132" rx="12" fill="#fff" stroke="#8250df"/>
+  <text x="678" y="294" class="zp">OBSERVED ONCE · JWT GUARD 500</text>
+  <text x="678" y="318" class="s">named a root cause before the stack trace</text>
+  <text x="678" y="338" class="s">→ its own review: hypothesis discipline 6/10</text>
+  <text x="678" y="358" class="s">→ it wrote the rule:</text>
+  <text x="678" y="382" class="q">no ROOT CAUSE until P0–P2</text>
+
+  <!-- not built -->
+  <rect x="40" y="582" width="1160" height="58" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-dasharray="6 5"/>
+  <text x="60" y="606" class="z">NOT BUILT YET</text>
+  <text x="60" y="628" class="s">pattern compression (3+ similar decisions → a reusable pattern) · automatic evidence capture from CI · calibration across dozens of tasks</text>
+</svg>

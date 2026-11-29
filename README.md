@@ -24,14 +24,7 @@ case at a time. The experiment asked whether the agent could find and fix these 
 
 A starting set of rules (the "constitution"), plus a feedback loop the agent works inside:
 
-```
- task ──► classify problem ──► method for that type ──► work, claims logged with confidence
-   ▲                                                                   │
-   │                                                                   ▼
- rules updated ◄── drift detection ◄── calibration ledger ◄── retrospective / decision record
-                                                   │
-                                                   └──► 3+ similar decisions ──► compressed into a pattern
-```
+<p align="center"><img src="docs/images/feedback-loop.svg" alt="The loop: a task arrives, the agent classifies and sizes it, works by that type's method, logs every claim with a confidence, reviews the run (retrospective, calibration ledger, drift detection) and changes the rules the next task starts from. Observed once: in the JWT guard case the agent named a root cause before the stack trace, its review caught it, and it wrote the rule no ROOT CAUSE until P0-P2. Not built yet: pattern compression, automatic evidence capture, calibration across many tasks." width="100%"></p>
 
 The starting rules:
 
