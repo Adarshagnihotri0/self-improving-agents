@@ -1,6 +1,6 @@
 # Can coding agents improve their own engineering strategy?
 
-[![CI](https://github.com/Adarshagnihotri0/governanceAI/actions/workflows/ci.yml/badge.svg)](https://github.com/Adarshagnihotri0/governanceAI/actions/workflows/ci.yml)
+[![CI](https://github.com/Adarshagnihotri0/self-improving-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/Adarshagnihotri0/self-improving-agents/actions/workflows/ci.yml)
 
 An experiment run while building [Bhavishya](examples/bhavishya/), an AI-gateway backend (NestJS, AWS Bedrock).
 
@@ -102,9 +102,9 @@ The rules, prompts and templates install into any repository. GitHub Copilot in 
 other agents follow one line in their instruction file.
 
 ```bash
-git clone https://github.com/Adarshagnihotri0/governanceAI.git
-./governanceAI/install.sh /path/to/your-repo           # existing files are kept
-./governanceAI/install.sh /path/to/your-repo --force   # overwrite them
+git clone https://github.com/Adarshagnihotri0/self-improving-agents.git
+./self-improving-agents/install.sh /path/to/your-repo           # existing files are kept
+./self-improving-agents/install.sh /path/to/your-repo --force   # overwrite them
 ```
 
 Then fill in the **Project context** section at the end of `.github/copilot-instructions.md`. For Claude Code,
